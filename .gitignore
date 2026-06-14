@@ -1,0 +1,97 @@
+# =====================================================
+# Korean Dialogue Summarization NLP — .gitignore
+# 데이터/체크포인트/로그/환경 등 GitHub에 올리면 안 되는 파일들
+# =====================================================
+
+# ===== 데이터 (대회 제공) =====
+data/
+*.csv
+!sample_submission.csv          # 양식 파일은 예외 (필요시 주석 해제)
+
+# ===== 모델 체크포인트 =====
+output/
+output_*/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+lora_adapter/
+adapter_model.bin
+adapter_config.json
+*.gguf
+
+# ===== 학습 로그 =====
+logs/
+*.log
+runs/
+wandb/
+.wandb/
+
+# ===== 추론 결과 =====
+prediction/
+predictions/
+submission*.csv
+eval_results/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ===== 가상환경 =====
+.venv/
+venv/
+env/
+ENV/
+qwen_env/
+py310/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===== 환경 변수 =====
+.env
+.env.local
+.env.*.local
+*.api_key
+
+# ===== 임시 파일 =====
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup_*
+
+# ===== EDA 산출물 (선택) =====
+eda_output/
+
+# ===== Hugging Face cache =====
+.cache/
+.huggingface/
+
+# ===== OS =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini

@@ -1,0 +1,51 @@
+# Dialogue Summarization — qwen_env 환경 (서버, Qwen3-14B 학습/추론)
+# 🔴 GPU 서버 전용 (Fast Campus AI Stages) — Unsloth 기반 LoRA SFT/SimPO
+#
+# 자매 파일:
+#   🟡 KoBART/MBR/평가 → requirements_server_py310.txt
+#   🟢 로컬 CPU 작업 → requirements_local_py3_10_13.txt
+#   🟣 vLLM 추론/평가 → requirements_server_vllm_env.txt
+#
+# 용도:
+#   ✅ Qwen3-14B + LoRA SFT (qwen3_14b_response_only.py) — Day 14 best LB 51.85
+#   ✅ Qwen3-14B Beam Search 추론 (qwen3_14b_inference.py) — lp=0.6 BEST LB 54.6766
+#   ✅ Qwen3-14B 8-prompt MBR 추론 (qwen3_14b_mbr_inference.py)
+#   ✅ SimPO 추가 학습 (simpo_train.py) — Day 14 best 위에 4시간 학습
+#
+# 별도 venv (py310 conda env과 분리 — 의존성 충돌 방지):
+#   /data/ephemeral/home/qwen_env/  (← 본 환경)
+#   /opt/conda/envs/py310/          (KoBART/MBR/평가)
+#   /data/ephemeral/home/vllm_env/  (vLLM 추론)
+#
+# 설치 (🔴 GPU 서버에서):
+#   ssh fastcampus
+#   cd $GPU_PATH/code_v1   # 또는 cd /data/ephemeral/home/dialogue-summarization-nlp-4/code_v1
+#   bash scripts/setup_qwen_env.sh   # ★ 자동 설치 권장 (순서 중요)
+#
+# 또는 수동:
+#   python -m venv /data/ephemeral/home/qwen_env
+#   source /data/ephemeral/home/qwen_env/bin/activate
+#   pip install -r requirements_server_qwen_env.txt
+#
+# v24 stable pair (멘토 검증):
+#   - unsloth==2026.4.4 (★ nightly 사용 금지, commit 동기화 안 됨)
+#   - transformers/peft/trl/accelerate는 unsloth가 자동 호환 버전 설치
+#
+unsloth==2026.4.4
+unsloth_zoo==2026.4.4
+
+# torch (--index-url https://download.pytorch.org/whl/cu128)
+# torch==2.10.0
+# torchvision==0.25.0
+
+# 의존성 (unsloth가 자동 해결, 명시할 필요 없음)
+# transformers==5.5.0
+# peft==0.19.1
+# accelerate==1.13.0
+# trl==0.24.0
+
+# 추가 명시 의존성
+bitsandbytes
+datasets
+sentencepiece
+protobuf
